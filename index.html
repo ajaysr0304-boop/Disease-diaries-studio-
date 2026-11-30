@@ -35,6 +35,43 @@
     <div id="caption" class="caption hidden"></div>
     <button id="btnStopPlay" class="chip stop-play hidden">■ Stop</button>
 
+    <div id="timeline" class="timeline hidden">
+      <div class="tl-row">
+        <button id="tlPrev" class="chip">⏮</button>
+        <button id="tlPlay" class="chip">❚❚</button>
+        <button id="tlNext" class="chip">⏭</button>
+        <span id="tlScene" class="tl-scene"></span>
+        <span id="tlTime" class="tl-time"></span>
+      </div>
+      <div id="tlBar" class="tl-bar"></div>
+    </div>
+
+    <div id="recBar" class="rec-bar hidden"><span class="rec-dot"></span> REC <span id="recTime"></span><button id="btnRecStop" class="chip">■ Stop</button></div>
+
+    <section id="exportSheet" class="planner hidden">
+      <div class="pl-head"><b>Export video</b><button id="btnExportClose" class="chip">✕</button></div>
+      <div class="ex-group"><span>Format</span>
+        <label><input type="radio" name="exFormat" value="9:16" checked /> 9:16 Reels</label>
+        <label><input type="radio" name="exFormat" value="16:9" /> 16:9</label>
+      </div>
+      <div class="ex-group"><span>Quality</span>
+        <label><input type="radio" name="exRes" value="1080" checked /> 1080p</label>
+        <label><input type="radio" name="exRes" value="720" /> 720p (faster phones)</label>
+      </div>
+      <div class="ex-group col"><span>From scene</span><select id="exFrom"></select><span>To scene</span><select id="exTo"></select></div>
+      <div class="ex-group col">
+        <label><input id="exCaptions" type="checkbox" checked /> Burn captions into the video</label>
+        <label><input id="exSchematic" type="checkbox" checked /> "Schematic · not to scale" on artery / cell scenes</label>
+        <label><input id="exCredit" type="checkbox" checked /> Small model credit line (CC BY 4.0 needs credit somewhere)</label>
+      </div>
+      <div id="exInfo" class="pl-sum"></div>
+      <div class="row"><button id="btnRecord" class="btn demo">⏺ Record</button></div>
+      <div id="exSupport" class="pl-sum"></div>
+      <div id="exStatus" class="ex-status"></div>
+      <video id="exVideo" class="ex-video hidden" controls playsinline></video>
+      <a id="exDownload" class="btn demo dl hidden">⬇ Download</a>
+    </section>
+
     <section id="planner" class="planner hidden">
       <div class="pl-head"><b>Scene planner</b><button id="btnPlannerClose" class="chip">✕</button></div>
       <textarea id="narration" rows="6" placeholder="Paste the narration here (one scene per sentence)"></textarea>
@@ -48,6 +85,7 @@
         <span id="planSummary" class="pl-sum">No plan yet</span>
         <label class="tl"><input id="optCaptions" type="checkbox" checked /> Captions</label>
         <button id="btnPlay" class="btn demo small">▶ Play plan</button>
+        <button id="btnExport" class="btn small">🎬 Export</button>
       </div>
       <div id="planList" class="plan-list"></div>
       <details class="pl-json">
@@ -85,7 +123,7 @@
       <div class="row scenes" id="sceneRow"></div>
       <div class="row states hidden" id="stateRow"></div>
       <div class="row cam" id="camRow"></div>
-      <div class="row"><button id="btnPlanner" class="btn demo">📝 Scene planner</button></div>
+      <div class="row"><button id="btnPlanner" class="btn demo">📝 Scene planner</button><button id="btnExportPanel" class="btn demo">🎬 Export video</button></div>
       <div class="row"><button id="btnStory" class="btn demo">▶ Ep 4 story (all scenes)</button></div>
       <div class="row"><button id="btnDemo" class="btn demo">▶ Demo: Body → Heart → Coronary</button></div>
 
