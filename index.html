@@ -32,6 +32,30 @@
     <div id="hoverLabel" class="hover hidden"></div>
     <div id="sceneTag" class="scene-tag"></div>
     <div id="fade" class="fade"></div>
+    <div id="caption" class="caption hidden"></div>
+    <button id="btnStopPlay" class="chip stop-play hidden">■ Stop</button>
+
+    <section id="planner" class="planner hidden">
+      <div class="pl-head"><b>Scene planner</b><button id="btnPlannerClose" class="chip">✕</button></div>
+      <textarea id="narration" rows="6" placeholder="Paste the narration here (one scene per sentence)"></textarea>
+      <div class="row">
+        <button id="btnLoadEp4" class="btn small">Ep 4 script</button>
+        <label class="tl">Length (s) <input id="targetLen" type="number" min="0" max="600" step="1" placeholder="auto" /></label>
+        <button id="btnGenerate" class="btn demo">Generate plan</button>
+      </div>
+      <div id="planErrors" class="plan-errors hidden"></div>
+      <div class="row pl-bar">
+        <span id="planSummary" class="pl-sum">No plan yet</span>
+        <label class="tl"><input id="optCaptions" type="checkbox" checked /> Captions</label>
+        <button id="btnPlay" class="btn demo small">▶ Play plan</button>
+      </div>
+      <div id="planList" class="plan-list"></div>
+      <details class="pl-json">
+        <summary>Plan JSON (edit, paste, copy)</summary>
+        <textarea id="planJson" rows="10" spellcheck="false"></textarea>
+        <div class="row"><button id="btnApplyJson" class="btn small">Check &amp; apply JSON</button><button id="btnCopyJson" class="btn small">Copy JSON</button></div>
+      </details>
+    </section>
 
     <section id="panel" class="panel">
       <div class="grab" id="grab"></div>
@@ -61,6 +85,7 @@
       <div class="row scenes" id="sceneRow"></div>
       <div class="row states hidden" id="stateRow"></div>
       <div class="row cam" id="camRow"></div>
+      <div class="row"><button id="btnPlanner" class="btn demo">📝 Scene planner</button></div>
       <div class="row"><button id="btnStory" class="btn demo">▶ Ep 4 story (all scenes)</button></div>
       <div class="row"><button id="btnDemo" class="btn demo">▶ Demo: Body → Heart → Coronary</button></div>
 
