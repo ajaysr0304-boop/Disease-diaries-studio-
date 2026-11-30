@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090d" />
+  <title>Disease Diaries — 3D Medical Studio</title>
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage"></canvas>
+
+    <header class="topbar">
+      <div class="brand">Disease <b>Diaries</b> <span>Studio</span></div>
+      <div class="top-actions">
+        <button id="btnSex" class="chip" title="Switch body">♂ Male</button>
+        <button id="btnReset" class="chip" title="Reset camera">⟲ Reset</button>
+      </div>
+    </header>
+
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      <div id="loaderText">Loading anatomy… 0%</div>
+      <div class="bar"><i id="loaderBar"></i></div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <div id="hoverLabel" class="hover hidden"></div>
+
+    <section id="panel" class="panel">
+      <div class="grab" id="grab"></div>
+
+      <div class="row search">
+        <input id="search" list="structList" placeholder="Search structure (e.g. Heart)" autocomplete="off" />
+        <datalist id="structList"></datalist>
+      </div>
+
+      <div id="selInfo" class="sel hidden">
+        <div class="sel-head">
+          <span class="dot" id="selDot"></span>
+          <div>
+            <div id="selName" class="sel-name"></div>
+            <div id="selMeta" class="sel-meta"></div>
+          </div>
+        </div>
+        <div class="row btns">
+          <button id="btnFocus" class="btn">🎯 Focus</button>
+          <button id="btnIsolate" class="btn">◎ Isolate</button>
+          <button id="btnClear" class="btn ghost">✕ Clear</button>
+        </div>
+      </div>
+
+      <div class="row layers" id="layers"></div>
+
+      <div class="row opts">
+        <label>Skin opacity <input id="skinOpacity" type="range" min="0" max="1" step="0.05" value="0.25" /></label>
+        <button id="btnShowAll" class="btn ghost small">Show all</button>
+      </div>
+
+      <footer class="attrib" id="attrib"></footer>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
